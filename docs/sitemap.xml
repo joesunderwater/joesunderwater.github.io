@@ -1,54 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://joehartmann.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://joehartmann.com/about/</loc><changefreq>monthly</changefreq><priority>0.5</priority><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://joehartmann.com/disclosure/</loc><changefreq>monthly</changefreq><priority>0.4</priority><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://joehartmann.com/boards/white-collar-electronics/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://joehartmann.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/about/</loc><changefreq>monthly</changefreq><priority>0.5</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/disclosure/</loc><changefreq>monthly</changefreq><priority>0.4</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/boards/white-collar-electronics/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/articles/benq-screenbar-pro-monitor-light-bar-black/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/boards/travel-essentials/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/articles/samsonite-winfield-3-dlx-hardside-carry-on-20-inch-silver/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/boards/power-tools-and-diy/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/articles/avid-power-5-inch-random-orbital-sander/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/boards/tiktok-finds/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/articles/sol-de-janeiro-brazilian-bum-bum-cream-5-oz/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/boards/tech-finds/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/articles/amazon-fire-tv-cube-4k-wi-fi-6e/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/boards/simulation-station/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/articles/playseat-challenge-actifit-foldable-racing-cockpit/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/boards/pet-gadgets/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/articles/furminator-medium-dog-undercoat-deshedding-tool-long-hair/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/boards/man-toys/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/articles/bambu-lab-a1-3d-printer/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/boards/kitchen-gadgets/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/articles/ninja-creami-nc301-7-in-1-ice-cream-maker/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/boards/home-organization-practical-finds/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/articles/youcopia-crazy-susan-lazy-susan-organizer-3-bins/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/boards/home-essentials/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/articles/levoit-core-200s-smart-air-purifier/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/boards/golf-simulators/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/articles/voice-caddie-sc300i-portable-golf-launch-monitor/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/boards/fitness-and-workouts/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/articles/trx-all-in-one-suspension-trainer/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/boards/cozy-fits/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/articles/barefoot-dreams-cozychic-throw-oyster-54x72/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/boards/car-accessories/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/articles/autel-al319-obd2-scanner-code-reader/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/boards/beauty-and-skincare-finds/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://joehartmann.com/articles/beauty-of-joseon-glow-deep-serum-rice-alpha-arbutin-30ml/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://joehartmann.com/articles/apple-watch-series-9-gps-41mm-midnight/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/amazon-kindle-scribe-16gb-premium-pen/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://joehartmann.com/boards/travel-essentials/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/urophylla-detachable-hanging-travel-toiletry-bag-large/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/travel-inspira-digital-luggage-scale/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://joehartmann.com/boards/power-tools-and-diy/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/dewalt-20v-max-xr-oscillating-multi-tool-dcs356b/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/seekone-1800w-heat-gun-2-temperature-settings/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://joehartmann.com/boards/tiktok-finds/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/laneige-glaze-craze-tinted-lip-serum-mini-trio/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/owala-freesip-stainless-steel-water-bottle-24-oz-daybreak/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://joehartmann.com/boards/tech-finds/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/soundcore-q20i-hybrid-active-noise-cancelling-headphones/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/garmin-vivoactive-5-gps-smartwatch-42mm-ivory/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://joehartmann.com/boards/simulation-station/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/honeycomb-bravo-throttle-quadrant-flight-simulator/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/logitech-g923-trueforce-racing-wheel-pedals-xbox-pc/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://joehartmann.com/boards/pet-gadgets/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/furbo-360-dog-camera-treat-toss/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/pet-grooming-combo-deshedding-brush-metal-comb/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://joehartmann.com/boards/man-toys/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/gskyer-70mm-refractor-telescope-az70400/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/lego-creator-3-in-1-cyber-drone-31111/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://joehartmann.com/boards/kitchen-gadgets/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/yarramate-16-oz-2-in-1-glass-olive-oil-sprayer-dispenser/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/fullstar-pro-xl-vegetable-chopper-mandoline-slicer/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://joehartmann.com/boards/home-organization-practical-finds/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/realinn-l-shaped-2-tier-pull-out-under-sink-organizer/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/house-day-ivory-velvet-hangers-60-pack/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://joehartmann.com/boards/home-essentials/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/kidde-smoke-carbon-monoxide-detector-voice-alerts-battery/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/mr-clean-magic-eraser-original-cleaning-pads-6-count/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://joehartmann.com/boards/golf-simulators/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/cospoptic-golf-hitting-mat-swing-path-feedback/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/gosports-elite-golf-hitting-mat-heavy-duty-turf/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://joehartmann.com/boards/fitness-and-workouts/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/yes4all-ultra-firm-epp-foam-roller/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/whatafit-resistance-bands-set-with-handles/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://joehartmann.com/boards/cozy-fits/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/gayhay-fleece-lined-leggings-women-thermal/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/pajamagram-fuzzy-snuggle-fleece-pajama-set-women/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://joehartmann.com/boards/car-accessories/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/astroai-digital-tire-pressure-gauge-230-psi/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/noco-boost-x-gbx45-jump-starter/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://joehartmann.com/boards/beauty-and-skincare-finds/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/beautyblender-original-pink-makeup-sponge/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/lulusilk-mulberry-silk-sleep-eye-mask/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://joehartmann.com/articles/topbag-family-passport-holder-rfid-blocking-travel-document-organizer/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-11-29</lastmod></url>
