@@ -535,6 +535,49 @@ def page_shell(cfg, title, description, canonical_path, body, og=None, jsonld=No
 """
 
 
+
+STOPWORDS = set("the and for with from your you that this are not new pack set black white blue pro max mini plus size inch men women mens womens gift ideas idea best".split())
+
+
+def tokens(text: str) -> set[str]:
+    return {t for t in re.findall(r"[a-z0-9]+", (text or "").lower()) if len(t) > 2 and t not in STOPWORDS}
+
+
+def track_attrs(event: str, label: str) -> str:
+    """GoatCounter click-event attributes (count.js binds data-goatcounter-click)."""
+    return (f' data-goatcounter-click="{html.escape(event, quote=True)}"'
+            f' data-goatcounter-title="{html.escape(label, quote=True)}"')
+
+
+def pick_related(art: dict, built: list[dict], n: int = 4) -> list[dict]:
+    """Related finds by shared product keywords across the whole site, same board as tiebreak.
+
+    Keyed by pin id (not slug) and skips anything that shares this article's slug,
+    so the REALINN duplicate-slug pair is never cross-linked to itself.
+    """
+    base = tokens(art.get("product_name", "") + " " + art.get("niche", "")) | tokens(art.get("title", ""))
+    scored = []
+    for other in built:
+        if other["id"] == art["id"] or other["slug"] == art["slug"]:
+            continue
+        ot = tokens(other.get("product_name", "") + " " + other.get("niche", "")) | tokens(other.get("title", ""))
+        union = base | ot
+        score = (len(base & ot) / len(union)) if union else 0.0
+        if other["board"] == art["board"]:
+            score += 0.12
+        scored.append((score, other.get("date_posted") or "", other["id"], other))
+    scored.sort(key=lambda t: (t[0], t[1], t[2]), reverse=True)
+    out, seen = [], set()
+    for _, _, _, other in scored:
+        if other["slug"] in seen:
+            continue
+        seen.add(other["slug"])
+        out.append(other)
+        if len(out) == n:
+            break
+    return out
+
+
 def card_html(cfg, art) -> str:
     href = bp(cfg, f"/articles/{art['slug']}/")
     board_href = bp(cfg, f"/boards/{art['board_slug']}/")
@@ -557,18 +600,20 @@ def cta_block(cfg, art, leading=True) -> str:
     aff = html.escape(art["affiliate_link"], quote=True)
     pin_raw = (art.get("pin_url") or "").strip()
     pin = html.escape(pin_raw, quote=True)
-    pin_btn = (f'<a class="btn btn-pin" href="{pin}" rel="noopener" target="_blank">Save it on Pinterest</a>'
+    slug = art["slug"]
+    pin_btn = (f'<a class="btn btn-pin" href="{pin}" rel="noopener" target="_blank"'
+               f'{track_attrs("pinterest-pin/" + slug, "Save on Pinterest: " + slug)}>Save it on Pinterest</a>'
                if pin_raw.startswith("http") else "")
-    board = html.escape(art["board_url"], quote=True)
+    board_href = html.escape(bp(cfg, f"/boards/{art['board_slug']}/"), quote=True)
     product = html.escape(art["product_name"])
     board_name = html.escape(art["board"])
     lead = f"<p>Ready to look at current colors, sizes, and pricing for the {product}?</p>" if leading else ""
     return f"""
     {lead}
     <div class="cta-row">
-      <a class="btn btn-amazon" href="{aff}" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a>
+      <a class="btn btn-amazon" href="{aff}" rel="sponsored nofollow noopener" target="_blank"{track_attrs("amazon-bottom/" + slug, "Amazon button (bottom): " + slug)}>Check price on Amazon</a>
       {pin_btn}
-      <a class="btn btn-ghost" href="{board}" rel="noopener" target="_blank">See the {board_name} board</a>
+      <a class="btn btn-ghost" href="{board_href}">See the {board_name} board</a>
     </div>
     """
 
@@ -741,12 +786,13 @@ def render_board(cfg, name, items, url, same_as):
 
 def render_article(cfg, art, related, same_as):
     body_html = md_to_html(art["body"])
-    # Insert a mid-article CTA before the FAQ heading if present.
-    # Amazon button sits at the top (right under the disclosure); full CTA row at the end.
+    # Layout: head (title, disclosure, top Amazon button) / photo / prose. On phones the
+    # head comes first, so the disclosure and Amazon button sit above the photo.
     prose = body_html + cta_block(cfg, art, leading=True)
     aff_top = html.escape(art["affiliate_link"], quote=True)
     top_cta = (f'<div class="cta-row cta-top"><a class="btn btn-amazon" href="{aff_top}" '
-               f'rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></div>')
+               f'rel="sponsored nofollow noopener" target="_blank"'
+               f'{track_attrs("amazon-top/" + art["slug"], "Amazon button (top): " + art["slug"])}>Check price on Amazon</a></div>')
     img = bp(cfg, f"/images/{art['image_webp']}")
     og_img = abs_url(cfg, f"/images/{art['og_image']}")
     board_href = bp(cfg, f"/boards/{art['board_slug']}/")
@@ -763,26 +809,30 @@ def render_article(cfg, art, related, same_as):
         related_html = f"""
     <section class="wrap related" aria-labelledby="related-heading">
       <div class="section-head">
-        <h2 id="related-heading">More from {html.escape(art['board'])}</h2>
-        <p class="tiny"><a href="{board_href}">See the full board</a></p>
+        <h2 id="related-heading">More finds like this</h2>
+        <p class="tiny"><a href="{board_href}">See the full {html.escape(art['board'])} board</a></p>
       </div>
       <div class="grid">{cards}</div>
     </section>
     """
+    guides_html = art.get("_guides_html", "")
     body = f"""
     <div class="wrap article-hero">{crumbs}</div>
     <article class="wrap article-layout">
-      <figure class="article-photo">
-        <img src="{img}" alt="{caption}" width="{art['image_w']}" height="{art['image_h']}">
-        <figcaption class="caption">{caption}</figcaption>
-      </figure>
-      <div class="article-body">
+      <div class="article-head">
         <p class="kicker">{html.escape(art['board'])}</p>
         <h1>{html.escape(art['title'])}</h1>
         <p class="article-meta">{html.escape(art['product_name'])} · Posted {html.escape(display_date)}</p>
         <p class="disclosure">{html.escape(cfg['disclosure'])}</p>
         {top_cta}
+      </div>
+      <figure class="article-photo">
+        <img src="{img}" alt="{caption}" width="{art['image_w']}" height="{art['image_h']}">
+        <figcaption class="caption">{caption}</figcaption>
+      </figure>
+      <div class="article-body">
         <div class="prose faq">{prose}</div>
+        {guides_html}
       </div>
     </article>
     {related_html}
@@ -1126,7 +1176,7 @@ def main() -> int:
     # Articles
     # Clean removed slugs? Keep it simple: write current ones; leftover old pages can remain.
     for art in built:
-        related = [other for other in boards_map[art["board"]] if other["id"] != art["id"]][:4]
+        related = pick_related(art, built)
         adir = out / "articles" / art["slug"]
         adir.mkdir(parents=True, exist_ok=True)
         (adir / "index.html").write_text(render_article(cfg, art, related, same_as), encoding="utf-8")
