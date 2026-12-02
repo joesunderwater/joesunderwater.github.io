@@ -1,0 +1,139 @@
+{
+ "boards": {
+  "Beauty and Skincare Finds": {
+   "title": "Skincare, Beauty & Self-Care Finds on Amazon",
+   "blurb": "Drugstore skincare staples, K-beauty favorites, face tools, hair helpers, and small self-care treats.",
+   "intro": "Moisturizers, cleansers, and serums sit next to gua sha tools, sleep masks, and hair towels here. Each write-up says who the product is for and links to the Amazon listing, where you can check the current price."
+  },
+  "Car Accessories": {
+   "title": "Car Accessories & Gadgets: Organizers, Cleaners & Jump Starters",
+   "blurb": "Car organizers, cleaning tools, jump starters, tire inflators, and dash accessories.",
+   "intro": "Trunk and back-seat organizers, detailing tools, tire gauges, jump starters, and dash cams. Open a pick to see what it does, then check the live price on Amazon."
+  },
+  "Cozy Fits": {
+   "title": "Cozy Fits: Sweaters, Loungewear, Slippers & Blankets",
+   "blurb": "Wearable blankets, fleece, knit sweaters, slippers, and loungewear for cold days.",
+   "intro": "Wearable blanket hoodies, cable-knit sweaters, fleece joggers, slippers, and robes for staying warm. Each article covers the details we could confirm on the Amazon listing."
+  },
+  "Fitness and Workouts": {
+   "title": "Home Workout Gear & Fitness Finds on Amazon",
+   "blurb": "Dumbbells, bands, yoga mats, foam rollers, under-desk walking pads, and recovery tools.",
+   "intro": "Equipment for a small home gym, from resistance bands and kettlebells to under-desk treadmills and massage guns. Check the Amazon listing for current pricing and sizing."
+  },
+  "Golf Simulators": {
+   "title": "Golf Simulator Gear: Launch Monitors, Nets, Mats & Projectors",
+   "blurb": "Launch monitors, hitting nets, impact screens, mats, projectors, and practice aids for a home golf setup.",
+   "intro": "Everything for a garage or basement golf setup: launch monitors, enclosures and screens, hitting mats, short-throw projectors, and putting practice."
+  },
+  "Home Essentials": {
+   "title": "Home Essentials: Cleaning, Air Quality & Smart Home Finds",
+   "blurb": "Cleaning tools, vacuums, air purifiers, humidifiers, smart plugs, and household helpers.",
+   "intro": "Practical things for around the house: carpet cleaners and vacuums, pet hair removers, air purifiers and humidifiers, and smart plugs."
+  },
+  "Home Organization / Practical Finds": {
+   "title": "Home Organization Finds: Closet, Pantry & Under-Sink Storage",
+   "blurb": "Closet and shoe storage, drawer organizers, pantry bins, hooks, and under-sink organizers.",
+   "intro": "Storage ideas for closets, entryways, kitchens, and cabinets: hanging organizers, bins, drawer dividers, and label makers."
+  },
+  "Kitchen Gadgets": {
+   "title": "Kitchen Gadgets & Cookware: Air Fryers, Skillets & Prep Tools",
+   "blurb": "Air fryers, cast iron, prep tools, thermometers, and small kitchen helpers.",
+   "intro": "Everyday kitchen gear from cast iron skillets and air fryers to choppers, scales, thermometers, and small tools."
+  },
+  "Man Toys": {
+   "title": "Man Toys: Multitools, LEGO, Gadgets & Gifts for Him",
+   "blurb": "Multitools, knives, LEGO Technic, drones, grills, and gadgets that make good gifts.",
+   "intro": "Multitools and pocket knives, LEGO sets, drones and 3D printers, grill and drink gear, and gaming accessories. Also see our Gifts for Him guide."
+  },
+  "Pet Gadgets": {
+   "title": "Pet Gadgets: Dog & Cat Feeders, Grooming, Toys & Travel Gear",
+   "blurb": "Feeders, grooming tools, toys, leashes, and travel gear for dogs and cats.",
+   "intro": "Automatic feeders and waterers, lick mats, grooming brushes and clippers, leashes, car restraints, and toys. Check the Amazon listing for sizing and current pricing."
+  },
+  "Power Tools and DIY": {
+   "title": "Power Tools & DIY Finds: Drills, Hand Tools & Garage Gear",
+   "blurb": "Cordless drills, impact drivers, heat guns, hand tools, tape measures, and shop helpers.",
+   "intro": "Cordless drill and impact driver kits, multi-tools, heat guns, hand tools, levels, and workshop organizers."
+  },
+  "Simulation Station": {
+   "title": "Sim Racing & Flight Sim Gear: Wheels, Pedals, Yokes & Cockpits",
+   "blurb": "Racing wheels, pedals, shifters, cockpits, and flight sim yokes and throttles.",
+   "intro": "Sim racing wheels and pedals, shifters and handbrakes, wheel stands and cockpits, flight yokes and throttle quadrants, and VR. See also our Sim Racing Starter Gear guide."
+  },
+  "Tech Finds": {
+   "title": "Tech Finds: Earbuds, Speakers, Chargers & Smart Gadgets",
+   "blurb": "Earbuds and headphones, Bluetooth speakers, chargers, smart home cameras, and gadgets.",
+   "intro": "Audio gear, power banks and chargers, smartwatches, security cameras, and handy gadgets."
+  },
+  "TikTok Finds": {
+   "title": "TikTok Finds: Viral Skincare, Kitchen Gadgets & Fashion Buys",
+   "blurb": "Viral skincare, kitchen gadgets, tumblers, and fashion that took off on TikTok.",
+   "intro": "Skincare and beauty favorites, small kitchen gadgets, water bottles, and fashion pieces that went viral."
+  },
+  "Travel Essentials": {
+   "title": "Travel Essentials: Packing Cubes, Adapters & Carry-On Gear",
+   "blurb": "Packing cubes, travel adapters, power banks, luggage scales, toiletry bags, and carry-ons.",
+   "intro": "Gear for flights and road trips: packing cubes, universal adapters, portable chargers, luggage scales, pillows, and carry-on bags."
+  },
+  "White Collar Electronics": {
+   "title": "Premium Electronics: Headphones, Smartwatches, Speakers & Desk Tech",
+   "blurb": "Premium headphones, smartwatches, e-readers, speakers, and desk tech.",
+   "intro": "Higher-end electronics: noise cancelling headphones, smartwatches, e-readers, speakers, and desk and creator tech. Also see our Desk Setup & WFH guide."
+  }
+ },
+ "new_boards": [
+  {
+   "name": "Gifts for Him",
+   "board_url": "https://www.pinterest.com/joehartmann50/gifts-for-him/",
+   "title": "Gifts for Him: Gift Ideas on Amazon",
+   "blurb": "Gift ideas for him: gadgets, tools, hobbies, and gear.",
+   "intro": "Gift ideas for him, saved from Joe Hartmann's Pinterest board. Until new pins arrive, the picks below come from our Gifts for Him guide.",
+   "guides": [
+    "gifts-for-him"
+   ]
+  },
+  {
+   "name": "Gifts Under $25 / $50",
+   "board_url": "https://www.pinterest.com/joehartmann50/gifts-under-25-50/",
+   "title": "Gift Ideas Under $25 and Under $50 on Amazon",
+   "blurb": "Budget gift ideas in two tiers.",
+   "intro": "Budget gift ideas, saved from Joe Hartmann's Pinterest board. Tiers are based on the price when a pin was staged; prices change, so always check the live price on Amazon.",
+   "guides": [
+    "gifts-under-25",
+    "gifts-under-50"
+   ]
+  },
+  {
+   "name": "Desk Setup & WFH Finds",
+   "board_url": "https://www.pinterest.com/joehartmann50/desk-setup-wfh-finds/",
+   "title": "Desk Setup & Work-From-Home Finds on Amazon",
+   "blurb": "Desk and work-from-home gear.",
+   "intro": "Desk setup and work-from-home gear, saved from Joe Hartmann's Pinterest board. Until new pins arrive, the picks below come from our Desk Setup guide.",
+   "guides": [
+    "desk-setup-wfh"
+   ]
+  },
+  {
+   "name": "Game Night & Hosting Gear",
+   "board_url": "https://www.pinterest.com/joehartmann50/game-night-hosting-gear/",
+   "title": "Game Night & Hosting Gear on Amazon",
+   "blurb": "Games, speakers, and hosting gear.",
+   "intro": "Game night and hosting gear, saved from Joe Hartmann's Pinterest board. Until new pins arrive, the picks below come from our Game Night guide.",
+   "guides": [
+    "game-night-hosting"
+   ]
+  },
+  {
+   "name": "Valentine's & Date Night",
+   "board_url": "https://www.pinterest.com/joehartmann50/valentines-date-night/",
+   "title": "Valentine's Day & Date Night Ideas on Amazon",
+   "blurb": "Valentine's Day and date night ideas.",
+   "intro": "Valentine's Day and date night ideas, saved from Joe Hartmann's Pinterest board. Until new pins arrive, the picks below come from our Valentine's guide.",
+   "guides": [
+    "valentines-date-night"
+   ]
+  }
+ ],
+ "seed_until_native": 8,
+ "seed_max": 12
+}

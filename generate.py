@@ -241,6 +241,8 @@ def resolve_article_image(pin: dict) -> tuple[Path, bool]:
 def write_og_crop(src: Path, dest: Path, size: tuple[int, int] = OG_WIDE) -> dict:
     dest.parent.mkdir(parents=True, exist_ok=True)
     tw, th = size
+    if dest.is_file() and dest.stat().st_mtime >= src.stat().st_mtime:
+        return {"jpg": dest.name, "width": tw, "height": th}
     with Image.open(src) as im:
         cropped = cover_crop(im.convert("RGB"), tw, th)
         cropped.save(dest, "JPEG", quality=86, optimize=True)
@@ -254,7 +256,8 @@ def slugify(text: str) -> str:
 
 
 def board_slug(board: str) -> str:
-    return slugify(board)
+    # Apostrophes are dropped so "Valentine's & Date Night" -> valentines-date-night.
+    return slugify(board.replace("'", "").replace("\u2019", ""))
 
 
 def parse_front_matter(raw: str) -> tuple[dict, str]:
@@ -398,6 +401,10 @@ def process_image(src: Path, dest_stem: Path) -> dict:
     """Write webp + jpeg copies. Returns relative filenames and dimensions."""
     dest_stem.parent.mkdir(parents=True, exist_ok=True)
     webp = dest_stem.with_suffix(".webp")
+    _jpg = dest_stem.with_suffix(".jpg")
+    if webp.is_file() and _jpg.is_file() and min(webp.stat().st_mtime, _jpg.stat().st_mtime) >= src.stat().st_mtime:
+        with Image.open(webp) as _im:
+            return {"webp": webp.name, "jpg": _jpg.name, "width": _im.size[0], "height": _im.size[1]}
     jpeg = dest_stem.with_suffix(".jpg")
     with Image.open(src) as im:
         im = im.convert("RGB")
@@ -411,6 +418,43 @@ def process_image(src: Path, dest_stem: Path) -> dict:
         im.save(webp, "WEBP", quality=80, method=6)
         im.save(jpeg, "JPEG", quality=86, optimize=True)
     return {"webp": webp.name, "jpg": jpeg.name, "width": w, "height": h}
+
+
+
+SITE_CTX: dict = {"guides": [], "boards": []}
+
+
+def footer_html(cfg) -> dict:
+    social = ""
+    links = []
+    for label, url in (cfg.get("socials") or {}).items():
+        links.append(f'<a href="{html.escape(url, quote=True)}" rel="me noopener" target="_blank">{html.escape(label)}</a>')
+    if cfg.get("pinterest_profile"):
+        links.insert(0, f'<a href="{html.escape(cfg["pinterest_profile"], quote=True)}" rel="me noopener" target="_blank">Pinterest</a>')
+    if links:
+        social = '<p class="social">Follow: ' + " · ".join(links) + "</p>"
+    parts = []
+    if SITE_CTX["guides"]:
+        items = " ".join(f'<a href="{bp(cfg, "/guides/" + g["slug"] + "/")}">{html.escape(g["h1"])}</a>' for g in SITE_CTX["guides"])
+        parts.append(f'<nav class="footer-links" aria-label="Guides"><strong>Guides</strong> {items}</nav>')
+    if SITE_CTX["boards"]:
+        items = " ".join(f'<a href="{bp(cfg, "/boards/" + slug + "/")}">{html.escape(name)}</a>' for name, slug in SITE_CTX["boards"])
+        parts.append(f'<nav class="footer-links" aria-label="Boards"><strong>Boards</strong> {items}</nav>')
+    return {"social": social, "links": "".join(parts)}
+
+
+def load_site_data(cfg: dict) -> tuple[dict, dict]:
+    boards = json.loads((ROOT / "boards.json").read_text(encoding="utf-8")) if (ROOT / "boards.json").is_file() else {}
+    guides = json.loads((ROOT / "guides.json").read_text(encoding="utf-8")) if (ROOT / "guides.json").is_file() else {}
+    return boards, guides
+
+
+def strip_md(text: str) -> str:
+    """Plain text for JSON-LD: drop markdown links/emphasis."""
+    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1", text)
+    text = re.sub(r"\*\*(.+?)\*\*", r"\1", text)
+    text = re.sub(r"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)", r"\1", text)
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def page_shell(cfg, title, description, canonical_path, body, og=None, jsonld=None, extra_head="", html_title=None):
@@ -441,6 +485,14 @@ def page_shell(cfg, title, description, canonical_path, body, og=None, jsonld=No
     feed = bp(cfg, "/feed.xml")
     favicon = bp(cfg, "/favicon.svg")
     favicon_png = bp(cfg, "/favicon-192.png")
+    font_serif = bp(cfg, "/fonts/fraunces-500-700-latin.woff2")
+    font_sans = bp(cfg, "/fonts/source-sans-3-latin.woff2")
+    tw_site = (cfg.get("twitter_site") or "").strip()
+    twitter_site_meta = f'<meta name="twitter:site" content="{html.escape(tw_site)}">' if tw_site else ""
+    gsc = (cfg.get("google_site_verification") or "").strip()
+    gsc_meta = f'<meta name="google-site-verification" content="{html.escape(gsc)}">' if gsc else ""
+    nav_guides = bp(cfg, "/guides/")
+    footer_extra = footer_html(cfg)
     article_meta = []
     if published:
         article_meta.append(f'<meta property="article:published_time" content="{html.escape(published)}">')
@@ -481,14 +533,15 @@ def page_shell(cfg, title, description, canonical_path, body, og=None, jsonld=No
   <meta property="og:image:width" content="{og_w}">
   <meta property="og:image:height" content="{og_h}">
   <meta name="twitter:card" content="summary_large_image">
+  {twitter_site_meta}
+  {gsc_meta}
   <meta name="twitter:title" content="{og_title}">
   <meta name="twitter:description" content="{og_desc}">
   <meta name="twitter:image" content="{html.escape(og_image)}">
   {article_time}
   <meta name="robots" content="index,follow">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="{font_serif}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{font_sans}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{css}">
   {extra_head}
   {jsonld_html}
@@ -501,6 +554,7 @@ def page_shell(cfg, title, description, canonical_path, body, og=None, jsonld=No
       <a class="wordmark" href="{home}">{html.escape(cfg['site_name'].rsplit(' ', 1)[0] if ' ' in cfg['site_name'] else cfg['site_name'])}{(' <span>' + html.escape(cfg['site_name'].rsplit(' ', 1)[1]) + '</span>') if ' ' in cfg['site_name'] else ''}</a>
       <nav class="nav" aria-label="Primary">
         <a href="{home}">Latest</a>
+        <a href="{nav_guides}">Gift guides</a>
         <a href="{about}">About</a>
         <a href="{disclosure}">Privacy &amp; Disclosure</a>
       </nav>
@@ -515,9 +569,11 @@ def page_shell(cfg, title, description, canonical_path, body, og=None, jsonld=No
         <div>
           <strong>{site}</strong>
           <p>{html.escape(cfg.get('tagline') or '')}</p>
+          {footer_extra['social']}
         </div>
         <div>
           <a href="{home}">Home</a><br>
+          <a href="{nav_guides}">Gift guides</a><br>
           <a href="{about}">About</a><br>
           <a href="{disclosure}">Privacy &amp; Disclosure</a>
         </div>
@@ -526,6 +582,7 @@ def page_shell(cfg, title, description, canonical_path, body, og=None, jsonld=No
           <span class="tiny">Prices are not listed here. Check Amazon for current pricing and availability.</span>
         </div>
       </div>
+      {footer_extra['links']}
       <p class="disclosure-foot">{disclosure_txt}</p>
       <p class="tiny">© {year} {site}. Lifestyle photos on this site are mood images, not photos of the products themselves.</p>
     </div>
@@ -679,25 +736,51 @@ def build_article_list(cfg, pins, articles, out_images: Path) -> list[dict]:
     return built, missing
 
 
-def render_home(cfg, arts, boards, same_as):
-    pills = []
-    for name, items in boards:
-        href = bp(cfg, f"/boards/{board_slug(name)}/")
-        pills.append(f'<a class="pill" href="{href}">{html.escape(name)} <span class="count">{len(items)}</span></a>')
-    cards = "\n".join(card_html(cfg, a) for a in arts)
+def cover_for(items: list[dict]) -> dict | None:
+    return items[0] if items else None
+
+
+def tile_html(cfg, href: str, art: dict | None, kicker: str, title: str, blurb: str) -> str:
+    img = ""
+    if art:
+        img = (f'<div class="card-img"><img src="{bp(cfg, "/images/" + art["image_webp"])}" alt="" '
+               f'width="{art["image_w"]}" height="{art["image_h"]}" loading="lazy" decoding="async"></div>')
+    return f"""
+    <a class="card" href="{html.escape(href, quote=True)}">
+      {img}
+      <div class="card-body">
+        <div class="card-board">{html.escape(kicker)}</div>
+        <h3>{html.escape(title)}</h3>
+        <p>{html.escape(blurb)}</p>
+      </div>
+    </a>"""
+
+
+def render_home(cfg, arts, board_tiles, same_as, guides, latest_n: int = 24):
     home_title = cfg.get("home_title") or f"{cfg['site_name']} – Amazon picks from Pinterest boards"
     desc = cfg.get("description") or ""
+    guide_tiles = "\n".join(
+        tile_html(cfg, bp(cfg, f"/guides/{g['slug']}/"), g.get("_cover"), "Guide", g["h1"], g["blurb"]) for g in guides
+    )
+    board_cards = "\n".join(
+        tile_html(cfg, bp(cfg, f"/boards/{t['slug']}/"), t.get("cover"), "Board", t["name"], t["blurb"]) for t in board_tiles
+    )
+    cards = "\n".join(card_html(cfg, a) for a in arts[:latest_n])
     body = f"""
     <section class="hero">
       <div class="wrap">
         <p class="kicker">Pinterest-inspired Amazon finds</p>
         <h1>{html.escape(cfg['site_name'])}</h1>
-        <p class="lede">{html.escape(cfg.get('tagline') or '')} New pin articles are added as each batch goes live. Lifestyle photos set the mood — they are not pictures of the products themselves.</p>
-        <div class="board-pills">{''.join(pills)}</div>
+        <p class="lede">{html.escape(cfg.get('tagline') or '')} Start with a gift guide or pick a board. Lifestyle photos set the mood — they are not pictures of the products themselves.</p>
+        <p class="disclosure">{html.escape(cfg['disclosure'])}</p>
       </div>
     </section>
     <div class="wrap">
-      <div class="section-head"><h2>Latest finds</h2><p class="tiny">{len(arts)} article{"s" if len(arts)!=1 else ""}</p></div>
+      <div class="section-head"><h2>Gift guides &amp; buying guides</h2><p class="tiny"><a href="{bp(cfg, '/guides/')}">All guides</a></p></div>
+      <div class="grid">{guide_tiles}</div>
+      <div class="section-head" id="boards"><h2>Browse by board</h2><p class="tiny">{len(arts)} articles across {len(board_tiles)} boards</p></div>
+      <div class="grid">{board_cards}</div>
+      <div class="section-head"><h2>Latest finds</h2><p class="tiny">Newest {min(latest_n, len(arts))} of {len(arts)}. Every article is also on its board page.</p></div>
       <div class="grid">{cards}</div>
     </div>
     """
@@ -714,21 +797,39 @@ def render_home(cfg, arts, boards, same_as):
         desc,
         "/",
         body,
-        og={
-            "type": "website",
-            "title": home_title,
-            "description": desc,
-        },
+        og={"type": "website", "title": home_title, "description": desc},
         jsonld=jsonld,
         html_title=home_title,
     )
 
 
-def render_board(cfg, name, items, url, same_as):
-    cards = "\n".join(card_html(cfg, a) for a in items)
-    title, desc, lede = board_copy(name, items)
+def render_board(cfg, name, items, url, same_as, meta=None, seeds=None, guide_links=None):
+    meta = meta or {}
+    seeds = seeds or []
+    n = len(items)
+    title = meta.get("title") or board_copy(name, items)[0]
+    blurb = meta.get("blurb") or ""
+    desc_core = (blurb + " ") if blurb else ""
+    count_txt = f"{n} pick{'s' if n != 1 else ''}, " if n else ""
+    desc = f"{desc_core}{count_txt}each with a short write-up and a link to check the current price on Amazon."[:300]
+    lede = meta.get("intro") or board_copy(name, items)[2]
     board_path = f"/boards/{board_slug(name)}/"
     crumbs = crumbs_html(cfg, [("Home", "/"), (name, None)])
+    cards = "\n".join(card_html(cfg, a) for a in items)
+    seed_html = ""
+    if seeds:
+        seed_cards = "\n".join(card_html(cfg, a) for a in seeds)
+        seed_html = f"""
+      <div class="section-head"><h2>{'More ideas while this board fills up' if items else 'Ideas to start with'}</h2></div>
+      <div class="grid">{seed_cards}</div>"""
+    guides_html = ""
+    if guide_links:
+        guides_html = '<p class="board-guides">Read the guide: ' + " · ".join(
+            f'<a href="{bp(cfg, "/guides/" + g["slug"] + "/")}">{html.escape(g["h1"])}</a>' for g in guide_links) + "</p>"
+    pin_btn = ""
+    if url:
+        pin_btn = (f'<div class="cta-row"><a class="btn btn-pin" href="{html.escape(url, quote=True)}" rel="noopener" target="_blank"'
+                   f'{track_attrs("pinterest-board/" + board_slug(name), "Open Pinterest board: " + name)}>Open the {html.escape(name)} board on Pinterest</a></div>')
     body = f"""
     <div class="wrap article-hero">{crumbs}</div>
     <section class="hero">
@@ -736,18 +837,19 @@ def render_board(cfg, name, items, url, same_as):
         <p class="kicker">Board</p>
         <h1>{html.escape(name)}</h1>
         <p class="lede">{html.escape(lede)}</p>
-        <div class="cta-row">
-          <a class="btn btn-pin" href="{html.escape(items[0]['board_url'])}" rel="noopener" target="_blank">Open the {html.escape(name)} board</a>
-        </div>
+        <p class="disclosure">{html.escape(cfg['disclosure'])}</p>
+        {guides_html}
+        {pin_btn}
       </div>
     </section>
     <div class="wrap">
-      <div class="grid">{cards}</div>
+      <div class="grid">{cards}</div>{seed_html}
     </div>
     """
+    all_items = items + seeds
     item_list = {
         "@type": "ItemList",
-        "numberOfItems": len(items),
+        "numberOfItems": len(all_items),
         "itemListElement": [
             {
                 "@type": "ListItem",
@@ -755,7 +857,7 @@ def render_board(cfg, name, items, url, same_as):
                 "url": abs_url(cfg, f"/articles/{art['slug']}/"),
                 "name": art["title"],
             }
-            for i, art in enumerate(items, start=1)
+            for i, art in enumerate(all_items, start=1)
         ],
     }
     jsonld = {
@@ -782,6 +884,121 @@ def render_board(cfg, name, items, url, same_as):
         og={"type": "website", "title": title, "description": desc},
         jsonld=jsonld,
     )
+
+
+def guide_item_html(cfg, art, guide_slug: str) -> str:
+    href = bp(cfg, f"/articles/{art['slug']}/")
+    img = bp(cfg, f"/images/{art['image_webp']}")
+    aff = html.escape(art["affiliate_link"], quote=True)
+    excerpt = art["excerpt"]
+    excerpt = html.escape(excerpt[:150].rsplit(" ", 1)[0] + "…" if len(excerpt) > 150 else excerpt)
+    return f"""
+    <div class="card gcard">
+      <a class="gcard-link" href="{href}">
+        <div class="card-img"><img src="{img}" alt="{html.escape(art['image_alt'])}" width="{art['image_w']}" height="{art['image_h']}" loading="lazy" decoding="async"></div>
+        <div class="card-body">
+          <div class="card-board">{html.escape(art['board'])}</div>
+          <h3>{html.escape(art['title'])}</h3>
+          <p>{excerpt}</p>
+        </div>
+      </a>
+      <div class="gcard-cta"><a class="btn btn-amazon btn-sm" href="{aff}" rel="sponsored nofollow noopener" target="_blank"{track_attrs("amazon-guide/" + guide_slug + "/" + art["slug"], "Amazon button (guide " + guide_slug + "): " + art["slug"])}>Check price on Amazon</a></div>
+    </div>"""
+
+
+def render_guide(cfg, g, price_faq, same_as, other_guides, board_link):
+    path = f"/guides/{g['slug']}/"
+    crumbs = crumbs_html(cfg, [("Home", "/"), ("Guides", "/guides/"), (g["h1"], None)])
+    secs = []
+    entries = []
+    pos = 0
+    for sec in g["_sections"]:
+        if not sec["arts"]:
+            continue
+        cards = "\n".join(guide_item_html(cfg, a, g["slug"]) for a in sec["arts"])
+        secs.append(f"""
+      <section class="guide-section">
+        <h2>{html.escape(sec['heading'])}</h2>
+        <p class="guide-intro">{html.escape(sec['intro'])}</p>
+        <div class="grid">{cards}</div>
+      </section>""")
+        for a in sec["arts"]:
+            pos += 1
+            entries.append({"@type": "ListItem", "position": pos, "url": abs_url(cfg, f"/articles/{a['slug']}/"), "name": a["title"]})
+    faqs = list(price_faq) + [tuple(x) for x in g.get("extra_faq", [])]
+    faq_html = "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in faqs)
+    note = f'<p class="guide-note">{html.escape(g["note"])}</p>' if g.get("note") else ""
+    more = " · ".join(f'<a href="{bp(cfg, "/guides/" + o["slug"] + "/")}">{html.escape(o["h1"])}</a>' for o in other_guides if o["slug"] != g["slug"])
+    board_html = ""
+    if board_link:
+        board_html = f'<p class="board-guides">Matching board: <a href="{bp(cfg, "/boards/" + board_link[1] + "/")}">{html.escape(board_link[0])}</a></p>'
+    body = f"""
+    <div class="wrap article-hero">{crumbs}</div>
+    <section class="hero">
+      <div class="wrap">
+        <p class="kicker">Guide</p>
+        <h1>{html.escape(g['h1'])}</h1>
+        <p class="lede">{html.escape(g['lede'])}</p>
+        <p class="disclosure">{html.escape(cfg['disclosure'])}</p>
+        {note}
+        {board_html}
+      </div>
+    </section>
+    <div class="wrap">{''.join(secs)}
+      <section class="guide-section">
+        <h2>Good to know</h2>
+        <div class="prose faq">{faq_html}</div>
+      </section>
+      <p class="board-guides">More guides: {more}</p>
+    </div>
+    """
+    jsonld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            organization_node(cfg, same_as),
+            {
+                "@type": "CollectionPage",
+                "name": g["title"],
+                "description": g["desc"],
+                "url": abs_url(cfg, path),
+                "isPartOf": {"@id": site_id(cfg)},
+                "breadcrumb": breadcrumb_list(cfg, [("Home", "/"), ("Guides", "/guides/"), (g["h1"], path)]),
+                "mainEntity": {"@type": "ItemList", "numberOfItems": len(entries), "itemListElement": entries},
+            },
+            {"@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
+        ],
+    }
+    cover = g.get("_cover")
+    og = {"type": "website", "title": g["title"], "description": g["desc"]}
+    if cover:
+        og.update({"image": abs_url(cfg, f"/images/{cover['og_image']}"), "width": cover["og_w"], "height": cover["og_h"]})
+    return page_shell(cfg, g["title"], g["desc"], path, body, og=og, jsonld=jsonld)
+
+
+def render_guides_index(cfg, guides, same_as):
+    crumbs = crumbs_html(cfg, [("Home", "/"), ("Guides", None)])
+    tiles = "\n".join(tile_html(cfg, bp(cfg, f"/guides/{g['slug']}/"), g.get("_cover"), "Guide", g["h1"], g["blurb"]) for g in guides)
+    desc = "Gift guides and buying guides from Joe Hartmann Finds: gifts for him, gifts under $25 and $50, desk setup, game night, Valentine's Day, headphones, and sim racing."
+    body = f"""
+    <div class="wrap article-hero">{crumbs}</div>
+    <section class="hero">
+      <div class="wrap">
+        <p class="kicker">Guides</p>
+        <h1>Gift guides &amp; buying guides</h1>
+        <p class="lede">Hand-picked groups of the finds on this site. Each guide links to the full write-up and to the Amazon listing, where you can check the current price.</p>
+        <p class="disclosure">{html.escape(cfg['disclosure'])}</p>
+      </div>
+    </section>
+    <div class="wrap"><div class="grid">{tiles}</div></div>
+    """
+    jsonld = {"@context": "https://schema.org", "@graph": [
+        organization_node(cfg, same_as),
+        {"@type": "CollectionPage", "name": "Gift guides & buying guides", "description": desc,
+         "url": abs_url(cfg, "/guides/"), "isPartOf": {"@id": site_id(cfg)},
+         "breadcrumb": breadcrumb_list(cfg, [("Home", "/"), ("Guides", "/guides/")])}]}
+    return page_shell(cfg, "Gift guides & buying guides", desc, "/guides/", body,
+                      og={"type": "website", "title": "Gift guides & buying guides", "description": desc}, jsonld=jsonld)
 
 
 def render_article(cfg, art, related, same_as):
@@ -867,7 +1084,7 @@ def render_article(cfg, art, related, same_as):
         graph.append({
             "@type": "FAQPage",
             "mainEntity": [
-                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                {"@type": "Question", "name": strip_md(q), "acceptedAnswer": {"@type": "Answer", "text": strip_md(a)}}
                 for q, a in art["faqs"]
             ],
         })
@@ -992,7 +1209,7 @@ def lastmod_day(value: str) -> str:
     return value[:10]
 
 
-def write_sitemap(cfg, arts, dest: Path):
+def write_sitemap(cfg, arts, dest: Path, extra_urls=None):
     latest = ""
     board_latest = {}
     for a in arts:
@@ -1014,6 +1231,12 @@ def write_sitemap(cfg, arts, dest: Path):
             seen_boards.add(a["board_slug"])
         art_day = lastmod_day(a.get("date_modified_iso") or a.get("date_published_iso") or a.get("date_posted") or latest)
         urls.append((f"/articles/{a['slug']}/", "monthly", "0.8", art_day))
+    have = {u[0] for u in urls}
+    for u in (extra_urls or []):
+        path, freq, pri, lastmod = u
+        if path not in have:
+            urls.append((path, freq, pri or "0.7", lastmod or latest))
+            have.add(path)
     chunks = []
     for path, freq, pri, lastmod in urls:
         lastmod_xml = f"<lastmod>{html.escape(lastmod)}</lastmod>" if lastmod else ""
@@ -1148,16 +1371,74 @@ def main() -> int:
         print(f"NOTE: {len(missing)} pin(s) have no content file yet: {', '.join(missing)}")
         print("Write content/<id>.md for each, then rerun generate.py. See README.md.")
 
+    profile = pinterest_profile_url(cfg, built or pins)
+    same_as = [profile] if profile else []
+    for url in (cfg.get("socials") or {}).values():
+        if url not in same_as:
+            same_as.append(url)
+
+    boards_cfg, guides_cfg = load_site_data(cfg)
+    board_meta = boards_cfg.get("boards", {})
+    new_boards = boards_cfg.get("new_boards", [])
+    canon = {board_slug(nb["name"]): nb["name"] for nb in new_boards}
+    for a in built:  # tolerate apostrophe/spacing variants of the new board names
+        if a["board_slug"] in canon:
+            a["board"] = canon[a["board_slug"]]
+
     boards_map = defaultdict(list)
     for a in built:
         boards_map[a["board"]].append(a)
     boards = sorted(boards_map.items(), key=lambda kv: kv[0].lower())
 
-    profile = pinterest_profile_url(cfg, built or pins)
-    same_as = [profile] if profile else []
+    # Guides: resolve curated pin ids to built articles
+    by_id = {a["id"]: a for a in built}
+    guides = []
+    for g0 in guides_cfg.get("guides", []):
+        g = dict(g0)
+        secs = []
+        for sec in g["sections"]:
+            arts_ = []
+            for pid in sec["picks"]:
+                if pid in by_id:
+                    arts_.append(by_id[pid])
+                else:
+                    print(f"WARNING: guide {g['slug']} references unknown/unbuilt pin {pid}", file=sys.stderr)
+            secs.append({**sec, "arts": arts_})
+        g["_sections"] = secs
+        flat = [a for sec in secs for a in sec["arts"]]
+        g["_flat"] = flat
+        g["_cover"] = flat[0] if flat else None
+        g["blurb"] = re.split(r"(?<=[.!?]) ", g["lede"])[0]
+        guides.append(g)
+    guides_by_slug = {g["slug"]: g for g in guides}
+    price_faq = [tuple(x) for x in guides_cfg.get("price_faq", [])]
+    for a in built:
+        feat = [g for g in guides if any(x["id"] == a["id"] for x in g["_flat"])]
+        a["_guides_html"] = ""
+        if feat:
+            links = " · ".join(f'<a href="{bp(cfg, "/guides/" + g["slug"] + "/")}">{html.escape(g["h1"])}</a>' for g in feat)
+            a["_guides_html"] = f'<p class="featured-in"><strong>Featured in:</strong> {links}</p>'
+
+    # Board list (new boards first, then the rest) for footer + homepage
+    new_slugs = [board_slug(nb["name"]) for nb in new_boards]
+    ordered = [(nb["name"], board_slug(nb["name"])) for nb in new_boards]
+    ordered += [(name, board_slug(name)) for name, _ in boards if board_slug(name) not in new_slugs]
+    SITE_CTX["guides"] = guides
+    SITE_CTX["boards"] = ordered
+
+    board_tiles = []
+    for name, slug in ordered:
+        nb = next((x for x in new_boards if board_slug(x["name"]) == slug), None)
+        meta = nb or board_meta.get(name, {})
+        items = boards_map.get(name, [])
+        cover = items[0] if items else None
+        if not cover and nb:
+            gl = [guides_by_slug[x] for x in nb.get("guides", []) if x in guides_by_slug]
+            cover = next((g["_cover"] for g in gl if g.get("_cover")), None)
+        board_tiles.append({"name": name, "slug": slug, "cover": cover, "blurb": meta.get("blurb", "")})
 
     # Home
-    (out / "index.html").write_text(render_home(cfg, built, boards, same_as), encoding="utf-8")
+    (out / "index.html").write_text(render_home(cfg, built, board_tiles, same_as, guides), encoding="utf-8")
 
     # About + disclosure
     about_dir = out / "about"
@@ -1167,22 +1448,63 @@ def main() -> int:
     disc_dir.mkdir(exist_ok=True)
     (disc_dir / "index.html").write_text(render_disclosure(cfg, same_as), encoding="utf-8")
 
-    # Boards
-    for name, items in boards:
-        bdir = out / "boards" / board_slug(name)
+    # Boards (existing boards, then new boards that may have no pins yet)
+    seed_until = int(boards_cfg.get("seed_until_native", 8))
+    seed_max = int(boards_cfg.get("seed_max", 12))
+    extra_urls = []
+    for name, slug in ordered:
+        nb = next((x for x in new_boards if board_slug(x["name"]) == slug), None)
+        items = boards_map.get(name, [])
+        meta = dict(nb) if nb else board_meta.get(name, {})
+        url = items[0]["board_url"] if items and items[0].get("board_url") else (nb or {}).get("board_url", "")
+        seeds = []
+        if nb and len(items) < seed_until:
+            have = {a["id"] for a in items}
+            lists = [[a for a in guides_by_slug[x]["_flat"]] for x in nb.get("guides", []) if x in guides_by_slug]
+            i = 0
+            while len(seeds) < seed_max and any(i < len(l) for l in lists):
+                for l in lists:
+                    if i < len(l) and l[i]["id"] not in have and len(seeds) < seed_max:
+                        seeds.append(l[i]); have.add(l[i]["id"])
+                i += 1
+        glinks = [g for g in guides if g.get("board") and board_slug(g["board"]) == slug]
+        bdir = out / "boards" / slug
         bdir.mkdir(parents=True, exist_ok=True)
-        (bdir / "index.html").write_text(render_board(cfg, name, items, items[0]["board_url"], same_as), encoding="utf-8")
+        (bdir / "index.html").write_text(
+            render_board(cfg, name, items, url, same_as, meta=meta, seeds=seeds, guide_links=glinks), encoding="utf-8")
+        extra_urls.append((f"/boards/{slug}/", "weekly", "0.7", date.today().isoformat()))
+
+    # Guides
+    gdir = out / "guides"
+    gdir.mkdir(exist_ok=True)
+    (gdir / "index.html").write_text(render_guides_index(cfg, guides, same_as), encoding="utf-8")
+    extra_urls.append(("/guides/", "weekly", "0.8", date.today().isoformat()))
+    for g in guides:
+        board_link = (g["board"], board_slug(g["board"])) if g.get("board") else None
+        d = gdir / g["slug"]
+        d.mkdir(exist_ok=True)
+        (d / "index.html").write_text(render_guide(cfg, g, price_faq, same_as, guides, board_link), encoding="utf-8")
+        extra_urls.append((f"/guides/{g['slug']}/", "weekly", "0.8", date.today().isoformat()))
+
+    # Fonts (self-hosted)
+    fonts_src = ROOT / "static" / "fonts"
+    if fonts_src.is_dir():
+        shutil.copytree(fonts_src, out / "fonts", dirs_exist_ok=True)
 
     # Articles
     # Clean removed slugs? Keep it simple: write current ones; leftover old pages can remain.
+    slug_seen: dict[str, str] = {}
     for art in built:
+        if art["slug"] in slug_seen:
+            print(f"NOTE: duplicate slug {art['slug']} ({slug_seen[art['slug']]} and {art['id']}); later write wins", file=sys.stderr)
+        slug_seen[art["slug"]] = art["id"]
         related = pick_related(art, built)
         adir = out / "articles" / art["slug"]
         adir.mkdir(parents=True, exist_ok=True)
         (adir / "index.html").write_text(render_article(cfg, art, related, same_as), encoding="utf-8")
 
     write_robots(cfg, out / "robots.txt")
-    write_sitemap(cfg, built, out / "sitemap.xml")
+    write_sitemap(cfg, built, out / "sitemap.xml", extra_urls)
     write_rss(cfg, built, out / "feed.xml")
 
     # A tiny .nojekyll so GitHub Pages does not run Jekyll on docs/

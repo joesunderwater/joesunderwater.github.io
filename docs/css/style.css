@@ -1,4 +1,7 @@
 /* Joe Hartmann Finds — editorial storefront */
+/* Self-hosted fonts (latin subset, variable weight) */
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("/fonts/fraunces-500-700-latin.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/source-sans-3-latin.woff2") format("woff2"); }
 :root {
   --bg: #f4efe7;
   --bg-warm: #efe6d9;
@@ -302,3 +305,19 @@ p { margin: 0 0 1em; }
 .skip:focus { left: 1rem; top: 1rem; background: #fff; padding: 0.4rem 0.7rem; z-index: 50; }
 
 .cta-top { margin: 0.75rem 0 1.25rem; }
+
+/* Guides, boards, home hub */
+.btn-sm { padding: 0.55rem 1rem; font-size: 0.92rem; }
+.gcard { text-decoration: none; }
+.gcard:hover { transform: none; }
+.gcard-link { color: inherit; text-decoration: none; display: flex; flex-direction: column; flex: 1; }
+.gcard-link:hover { color: inherit; }
+.gcard-cta { padding: 0 1.05rem 1.1rem; }
+.guide-section { margin-bottom: 0.5rem; }
+.guide-intro { color: var(--muted); max-width: 40rem; margin-top: -0.2rem; }
+.guide-note, .board-guides { max-width: 40rem; color: var(--ink-soft); }
+.featured-in { margin-top: 1.6rem; color: var(--ink-soft); font-size: 0.95rem; }
+.footer-links { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-size: 0.88rem; }
+.footer-links strong { color: var(--ink); }
+.social { margin: 0.6rem 0 0; font-size: 0.92rem; }
+.hero .disclosure { max-width: 38rem; }

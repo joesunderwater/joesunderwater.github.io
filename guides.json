@@ -1,0 +1,469 @@
+{
+ "price_faq": [
+  [
+   "Why don't you list prices?",
+   "Amazon prices and availability change often, sometimes several times a day, so a price printed here could be out of date. Open the Amazon listing to see the current price, color options, and shipping before you decide."
+  ],
+  [
+   "Do you earn money from these links?",
+   "Yes. As an Amazon Associate we earn from qualifying purchases, at no extra cost to you. Every Amazon link on this site is marked as sponsored."
+  ]
+ ],
+ "guides": [
+  {
+   "slug": "gifts-for-him",
+   "title": "Gifts for Him: Gadgets, Tools & Hobby Gift Ideas",
+   "h1": "Gifts for Him",
+   "board": "Gifts for Him",
+   "desc": "Gift ideas for him from Joe Hartmann Finds: headphones and speakers, multitools and knives, LEGO and drones, grill and garage gear. Check live prices on Amazon.",
+   "lede": "A short list of gift ideas for the guy who is hard to shop for: audio and desk tech, multitools and tools, build-it-yourself kits, and gear for the grill, garage, or golf net. Every pick links to a short write-up and to the Amazon listing.",
+   "sections": [
+    {
+     "heading": "Gadgets, audio & everyday tech",
+     "intro": "Easy wins for the person who already owns a lot of tech: speakers, headphones, and a few desk-and-wrist upgrades.",
+     "picks": [
+      "2026-11-15-wce-11",
+      "2026-11-11-wce-01",
+      "2026-11-11-wce-04",
+      "2026-11-11-wce-03",
+      "2026-11-15-wce-12",
+      "2026-11-11-wce-07",
+      "2026-11-11-wce-08",
+      "2026-12-01-mantoys-02"
+     ]
+    },
+    {
+     "heading": "Knives, multitools & tools",
+     "intro": "Carry-everywhere and fix-anything gifts. Multitools and tools tend to be the gifts that actually get used.",
+     "picks": [
+      "2026-12-01-mantoys-01",
+      "2026-11-16-mantoys-02",
+      "2026-11-16-mantoys-06",
+      "2026-11-21-tools-01",
+      "2026-11-22-car-09",
+      "2026-11-16-mantoys-04"
+     ]
+    },
+    {
+     "heading": "Build, play & hobbies",
+     "intro": "Things to build, fly, race, or point at the sky.",
+     "picks": [
+      "2026-11-16-mantoys-12",
+      "2026-11-16-mantoys-14",
+      "2026-11-30-mantoys-01",
+      "2026-11-16-mantoys-11",
+      "2026-11-29-mantoys-02",
+      "2026-11-11-sim-20",
+      "2026-12-02-mantoys-02"
+     ]
+    },
+    {
+     "heading": "Grill, garage & golf",
+     "intro": "For the backyard, the garage, and the practice net.",
+     "picks": [
+      "2026-11-16-mantoys-09",
+      "2026-11-16-mantoys-10",
+      "2026-11-16-mantoys-07",
+      "2026-12-01-golf-01",
+      "2026-12-02-golf-02"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "gifts-under-25",
+   "title": "Gift Ideas Under $25: Stocking Stuffers & Small Gifts",
+   "h1": "Gift Ideas Under $25",
+   "board": "Gifts Under $25 / $50",
+   "tier": "25",
+   "desc": "Small gift and stocking stuffer ideas that were listed under $25 on Amazon when we last checked. Prices change, so check the live price before you buy.",
+   "lede": "Budget-friendly picks for stocking stuffers, secret Santa, and thank-you gifts.",
+   "sections": [
+    {
+     "heading": "Stocking stuffers & small treats",
+     "intro": "Small gifts that are easy to wrap and easy to say yes to.",
+     "picks": [
+      "2026-11-17-cozy-08",
+      "2026-11-25-beauty-15",
+      "2026-11-25-beauty-13",
+      "2026-11-29-tiktok-02",
+      "2026-12-01-tiktok-02",
+      "2026-11-29-tiktok-01",
+      "2026-11-28-travel-16",
+      "2026-11-16-mantoys-08",
+      "2026-11-16-mantoys-19"
+     ]
+    },
+    {
+     "heading": "Self-care & skincare",
+     "intro": "Staples and treats for a bathroom shelf.",
+     "picks": [
+      "2026-11-25-beauty-05",
+      "2026-11-25-beauty-08",
+      "2026-11-25-beauty-12",
+      "2026-11-30-beauty-01",
+      "2026-12-01-beauty-01",
+      "2026-12-02-beauty-02"
+     ]
+    },
+    {
+     "heading": "For the cook and the home",
+     "intro": "Useful little upgrades for the kitchen and around the house.",
+     "picks": [
+      "2026-11-20-kitchen-08",
+      "2026-11-20-kitchen-10",
+      "2026-11-20-kitchen-07",
+      "2026-11-27-kitchen-01",
+      "2026-11-19-home-08",
+      "2026-11-19-home-04"
+     ]
+    },
+    {
+     "heading": "Gym, garage & road",
+     "intro": "Cheap, practical, and hard to regret.",
+     "picks": [
+      "2026-11-18-fitness-02",
+      "2026-11-18-fitness-14",
+      "2026-11-21-tools-13",
+      "2026-11-21-tools-09",
+      "2026-11-22-car-08",
+      "2026-11-22-car-03"
+     ]
+    }
+   ],
+   "note": "We picked these by the price shown on Amazon when Joe's pins were staged. Prices change daily, so some may now cost more or less. We do not print prices here; open the Amazon listing to see today's price before you buy."
+  },
+  {
+   "slug": "gifts-under-50",
+   "title": "Gift Ideas Under $50: Cozy, Tech, Kitchen & Hobby Picks",
+   "h1": "Gift Ideas Under $50",
+   "board": "Gifts Under $25 / $50",
+   "tier": "50",
+   "desc": "Gift ideas that were listed between about $25 and $50 on Amazon when we last checked: cozy gear, earbuds, LEGO, tools, and kitchen helpers. Check live prices.",
+   "lede": "A step up from stocking stuffers, for the gifts that deserve a real wrapped box.",
+   "sections": [
+    {
+     "heading": "Cozy & comfy",
+     "intro": "Blankets, hoodies, and slippers for staying in.",
+     "picks": [
+      "2026-11-17-cozy-02",
+      "2026-11-17-cozy-03",
+      "2026-12-01-cozy-01",
+      "2026-12-01-cozy-02",
+      "2026-11-17-cozy-05",
+      "2026-11-29-cozy-01"
+     ]
+    },
+    {
+     "heading": "Tech & gadgets",
+     "intro": "Earbuds, headphones, chargers, and a gaming mouse.",
+     "picks": [
+      "2026-12-02-tech-01",
+      "2026-11-29-tech-02",
+      "2026-12-02-mantoys-01",
+      "2026-11-15-wce-14",
+      "2026-11-29-pet-02"
+     ]
+    },
+    {
+     "heading": "Gear, tools & hobbies",
+     "intro": "LEGO sets, multitools, and handy tools.",
+     "picks": [
+      "2026-11-16-mantoys-06",
+      "2026-11-16-mantoys-03",
+      "2026-11-16-mantoys-04",
+      "2026-11-16-mantoys-14",
+      "2026-11-16-mantoys-16",
+      "2026-12-02-tools-02",
+      "2026-11-29-mantoys-01"
+     ]
+    },
+    {
+     "heading": "Kitchen, beauty & wellness",
+     "intro": "Practical gifts for the kitchen and for taking care of yourself.",
+     "picks": [
+      "2026-12-02-kitchen-01",
+      "2026-11-27-kitchen-18",
+      "2026-11-30-tiktok-01",
+      "2026-12-01-beauty-02",
+      "2026-11-18-fitness-07",
+      "2026-11-25-beauty-19"
+     ]
+    }
+   ],
+   "note": "We picked these by the price shown on Amazon when Joe's pins were staged. Prices change daily, so some may now cost more or less. We do not print prices here; open the Amazon listing to see today's price before you buy."
+  },
+  {
+   "slug": "desk-setup-wfh",
+   "title": "Desk Setup & WFH Gear: Mics, Keyboards, Monitor Lights & More",
+   "h1": "Desk Setup & WFH Finds",
+   "board": "Desk Setup & WFH Finds",
+   "desc": "Work-from-home desk setup ideas: webcams and mics, keyboards and mice, monitor light bars, chargers, under-desk movement, and air quality. Check live prices on Amazon.",
+   "lede": "Upgrades for a work-from-home desk, in the order most people feel them: sound and video first, then keyboard and mouse, then power, movement, and comfort.",
+   "sections": [
+    {
+     "heading": "Audio & video calls",
+     "intro": "A better mic, camera, and headphones are the fastest upgrade for a work-from-home setup.",
+     "picks": [
+      "2026-12-01-tech-02",
+      "2026-12-01-mantoys-02",
+      "2026-11-15-wce-19",
+      "2026-11-11-wce-01",
+      "2026-12-02-whitecollar-01",
+      "2026-11-14-tech-03",
+      "2026-11-15-wce-15"
+     ]
+    },
+    {
+     "heading": "Keyboard, mouse & desk gear",
+     "intro": "Where your hands and eyes spend the day.",
+     "picks": [
+      "2026-11-11-wce-04",
+      "2026-11-11-wce-10",
+      "2026-11-15-wce-08",
+      "2026-11-30-whitecollar-01",
+      "2026-11-14-tech-19",
+      "2026-12-02-mantoys-01"
+     ]
+    },
+    {
+     "heading": "Power & organization",
+     "intro": "Charging and cable management for a tidy desk.",
+     "picks": [
+      "2026-11-11-wce-06",
+      "2026-12-02-tech-02",
+      "2026-11-14-tech-17",
+      "2026-11-28-travel-10",
+      "2026-11-26-homeorg-13"
+     ]
+    },
+    {
+     "heading": "Keep moving & stay comfortable",
+     "intro": "Under-desk movement, recovery, and cleaner air.",
+     "picks": [
+      "2026-11-18-fitness-10",
+      "2026-11-18-fitness-19",
+      "2026-11-15-wce-12",
+      "2026-11-19-home-05",
+      "2026-11-19-home-14",
+      "2026-11-11-wce-08"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "game-night-hosting",
+   "title": "Game Night & Hosting Gear: Games, Speakers, Snacks & Drinks",
+   "h1": "Game Night & Hosting Gear",
+   "board": "Game Night & Hosting Gear",
+   "desc": "Game night and hosting ideas: controllers, puzzles, VR, speakers, instant cameras, air fryers, waffle makers, and drink gear. Check live prices on Amazon.",
+   "lede": "Everything for a good night in with friends: something to play, music for the room, and food and drinks that make hosting easier.",
+   "sections": [
+    {
+     "heading": "Games & entertainment",
+     "intro": "Controllers, puzzles, VR, and a classic arcade cabinet.",
+     "picks": [
+      "2026-12-02-mantoys-02",
+      "2026-12-02-tiktok-02",
+      "2026-11-11-sim-20",
+      "2026-11-16-mantoys-13",
+      "2026-11-16-mantoys-19"
+     ]
+    },
+    {
+     "heading": "Music, photos & atmosphere",
+     "intro": "Speakers that handle a crowded room and a camera that prints the memories.",
+     "picks": [
+      "2026-12-01-tech-01",
+      "2026-11-15-wce-11",
+      "2026-11-14-tech-11",
+      "2026-11-14-tech-09",
+      "2026-11-14-tech-10"
+     ]
+    },
+    {
+     "heading": "Food & drink for a crowd",
+     "intro": "Make the snacks, pour the drinks, keep the food hot.",
+     "picks": [
+      "2026-11-13-tiktok-05",
+      "2026-11-13-tiktok-06",
+      "2026-11-20-kitchen-03",
+      "2026-11-30-kitchen-01",
+      "2026-11-16-mantoys-05",
+      "2026-11-16-mantoys-10",
+      "2026-11-27-kitchen-16",
+      "2026-12-01-kitchen-01"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "valentines-date-night",
+   "title": "Valentine's Day & Date Night Gift Ideas",
+   "h1": "Valentine's & Date Night",
+   "board": "Valentine's & Date Night",
+   "desc": "Valentine's Day and date night ideas: cozy blankets and robes, skincare and fragrance, dinner-at-home gear, instant photos, and a turntable. Check live prices.",
+   "lede": "Ideas for Valentine's Day or any date night: stay in, cook something, and treat each other.",
+   "sections": [
+    {
+     "heading": "A cozy night in",
+     "intro": "Blankets, robes, and pajamas for a night on the couch.",
+     "picks": [
+      "2026-11-30-cozy-01",
+      "2026-11-17-cozy-04",
+      "2026-11-17-cozy-01",
+      "2026-11-29-cozy-01",
+      "2026-11-17-cozy-05",
+      "2026-12-02-cozy-01"
+     ]
+    },
+    {
+     "heading": "Treat each other",
+     "intro": "Skincare, fragrance, and small luxuries.",
+     "picks": [
+      "2026-11-13-tiktok-11",
+      "2026-11-29-tiktok-02",
+      "2026-12-01-tiktok-01",
+      "2026-11-30-tiktok-01",
+      "2026-12-02-beauty-01",
+      "2026-11-25-beauty-15",
+      "2026-11-29-beauty-01"
+     ]
+    },
+    {
+     "heading": "Cook, sip & play something together",
+     "intro": "Dinner at home, a drink, and something to do after.",
+     "picks": [
+      "2026-12-01-kitchen-01",
+      "2026-11-30-kitchen-01",
+      "2026-11-13-tiktok-05",
+      "2026-11-11-wce-09",
+      "2026-11-16-mantoys-10",
+      "2026-12-02-tiktok-02"
+     ]
+    },
+    {
+     "heading": "Keepsakes & music",
+     "intro": "Instant photos and a turntable for the playlist.",
+     "picks": [
+      "2026-11-14-tech-10",
+      "2026-12-01-whitecollar-02",
+      "2026-11-14-tech-09",
+      "2026-11-13-tiktok-18"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "best-headphones-and-earbuds",
+   "title": "Best Headphones & Earbuds to Compare: Over-Ear, Earbuds & Open-Ear",
+   "h1": "Headphones & Earbuds: How to Choose",
+   "board": null,
+   "desc": "Compare headphones and earbuds side by side: over-ear and on-ear headphones, true wireless earbuds, and open-ear bone conduction. Check live prices on Amazon.",
+   "lede": "Headphones come in three main styles. This page groups the models we have written up so you can compare like with like, then check the current price and details on Amazon.",
+   "extra_faq": [
+    [
+     "Over-ear, earbuds, or open-ear?",
+     "Over-ear and on-ear headphones usually offer the longest battery life and the most comfortable listening at a desk or on a flight. Earbuds are smaller and easier to carry. Open-ear designs leave your ears uncovered so you can hear your surroundings. Read each product page to see whether it has noise cancelling, because that varies by model."
+    ]
+   ],
+   "sections": [
+    {
+     "heading": "Over-ear and on-ear headphones",
+     "intro": "Larger drivers and longer battery life than most earbuds. Noise cancelling varies by model, so read each page.",
+     "picks": [
+      "2026-11-11-wce-01",
+      "2026-11-15-wce-01",
+      "2026-12-02-whitecollar-01",
+      "2026-11-14-tech-08",
+      "2026-11-14-tech-03",
+      "2026-11-29-tech-02",
+      "2026-12-02-travel-01"
+     ]
+    },
+    {
+     "heading": "Earbuds",
+     "intro": "Pocketable, and easy to wear at the gym or on a commute.",
+     "picks": [
+      "2026-11-13-tiktok-20",
+      "2026-11-14-tech-14",
+      "2026-12-02-tech-01"
+     ]
+    },
+    {
+     "heading": "Open-ear",
+     "intro": "Keeps your ears uncovered so you can hear traffic and conversations.",
+     "picks": [
+      "2026-12-02-whitecollar-02"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "sim-racing-starter-gear",
+   "title": "Sim Racing Starter Gear: Best Wheels, Pedals & Stands by Budget",
+   "h1": "Sim Racing Starter Gear",
+   "board": null,
+   "desc": "Build a sim racing setup: racing wheels and wheelbases, pedals, shifters, wheel stands and cockpits, plus flight sim controls. Check live prices on Amazon.",
+   "lede": "Sim racing gear has to match your platform, so build in order: wheel first, then pedals, then a stand or cockpit. The flight sim controls we have covered are at the bottom.",
+   "extra_faq": [
+    [
+     "What should I buy first for sim racing?",
+     "Start with a wheel that works with your console or PC. Then upgrade pedals, then add a stand or cockpit so the setup stays put. Always confirm platform compatibility on the Amazon listing, because the same wheel often ships in separate PlayStation and Xbox versions."
+    ]
+   ],
+   "sections": [
+    {
+     "heading": "Wheels & wheelbases",
+     "intro": "Start here. The wheel decides what else you will need (pedals, stand, shifter).",
+     "picks": [
+      "2026-11-11-sim-01",
+      "2026-11-29-sim-01",
+      "2026-12-01-sim-01",
+      "2026-11-11-sim-02",
+      "2026-12-02-sim-02",
+      "2026-11-11-sim-03",
+      "2026-11-11-sim-04"
+     ]
+    },
+    {
+     "heading": "Pedals & shifters",
+     "intro": "The upgrade many sim racers say they notice first.",
+     "picks": [
+      "2026-11-11-sim-05",
+      "2026-11-11-sim-06",
+      "2026-11-11-sim-07",
+      "2026-11-11-sim-08",
+      "2026-12-02-sim-01"
+     ]
+    },
+    {
+     "heading": "Stands & cockpits",
+     "intro": "Stop clamping a wheel to your desk.",
+     "picks": [
+      "2026-11-11-sim-11",
+      "2026-11-11-sim-12",
+      "2026-11-11-sim-09",
+      "2026-11-11-sim-10",
+      "2026-12-01-sim-02",
+      "2026-11-30-sim-01",
+      "2026-11-11-sim-13"
+     ]
+    },
+    {
+     "heading": "Flight sim controls",
+     "intro": "Yokes, throttles, and panels for PC flight sims.",
+     "picks": [
+      "2026-11-11-sim-14",
+      "2026-11-11-sim-15",
+      "2026-11-11-sim-16",
+      "2026-11-11-sim-17",
+      "2026-11-11-sim-18",
+      "2026-11-11-sim-19",
+      "2026-11-29-sim-02"
+     ]
+    }
+   ]
+  }
+ ]
+}
