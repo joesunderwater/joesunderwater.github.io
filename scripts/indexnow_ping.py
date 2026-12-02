@@ -16,7 +16,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "config.json"
-ENDPOINT = "https://api.indexnow.org/indexnow"
+# api.indexnow.org fans out to participating engines; Bing is also tried directly, and Yandex
+# (which accepts our key) is notified separately so one 403 does not hide the others.
+ENDPOINTS = [
+    "https://api.indexnow.org/indexnow",
+    "https://www.bing.com/indexnow",
+    "https://yandex.com/indexnow",
+]
 
 
 def load_config() -> dict:
@@ -100,31 +106,30 @@ def main() -> int:
         "urlList": urls,
     }
     data = json.dumps(payload).encode("utf-8")
-    req = urllib.request.Request(
-        ENDPOINT,
-        data=data,
-        method="POST",
-        headers={"Content-Type": "application/json; charset=utf-8"},
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            status = resp.getcode()
-            body = resp.read()[:200]
-    except urllib.error.HTTPError as exc:
-        print(
-            f"IndexNow: HTTP {exc.code} from api.indexnow.org ({len(urls)} URL(s)).",
-            file=sys.stderr,
+    accepted = 0
+    for endpoint in ENDPOINTS:
+        req = urllib.request.Request(
+            endpoint,
+            data=data,
+            method="POST",
+            headers={"Content-Type": "application/json; charset=utf-8"},
         )
-        return 1
-    except Exception as exc:  # noqa: BLE001 — fail softly, any network/error
-        print(f"IndexNow: request failed ({exc}).", file=sys.stderr)
-        return 1
-
-    if status >= 200 and status < 300:
-        print(f"IndexNow: accepted {len(urls)} URL(s) (HTTP {status}).")
-        return 0
-    print(f"IndexNow: unexpected HTTP {status} ({body!r}).", file=sys.stderr)
-    return 1
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                status = resp.getcode()
+        except urllib.error.HTTPError as exc:
+            print(f"IndexNow: HTTP {exc.code} from {endpoint} ({len(urls)} URL(s)).", file=sys.stderr)
+            continue
+        except Exception as exc:  # noqa: BLE001 - fail softly on any network error
+            print(f"IndexNow: request to {endpoint} failed ({exc}).", file=sys.stderr)
+            continue
+        if 200 <= status < 300:
+            accepted += 1
+            print(f"IndexNow: {endpoint} accepted {len(urls)} URL(s) (HTTP {status}).")
+        else:
+            print(f"IndexNow: {endpoint} unexpected HTTP {status}.", file=sys.stderr)
+    # Success if at least one participating engine accepted the batch.
+    return 0 if accepted else 1
 
 
 if __name__ == "__main__":

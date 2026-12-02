@@ -177,3 +177,16 @@ No other generator dependencies. The site is plain HTML, CSS, and images.
 ## License / affiliate note
 
 This is a private storefront project. Amazon and Pinterest names are trademarks of their owners. The site participates in the Amazon Associates program; see the Privacy & Disclosure page in the built site.
+
+## Dec 2026 growth changes (read this before editing the generator)
+
+- **Homepage** is a hub: gift guides, a board grid, and the newest 24 articles. Every article stays reachable from its board page and the sitemap.
+- **Article layout**: title, disclosure, and the top Amazon button come first in the DOM, so on phones they sit above the photo. Desktop keeps the two-column layout (CSS grid areas).
+- **Click tracking**: Amazon and Pinterest buttons carry `data-goatcounter-click` (events `amazon-top/<slug>`, `amazon-bottom/<slug>`, `amazon-guide/<guide>/<slug>`, `pinterest-pin/<slug>`, `pinterest-board/<board>`). Read them in GoatCounter via `/stats/hits` (events show as paths with `event: true`).
+- **Guides** live at `/guides/<slug>/` and are defined in `guides.json` (sections of curated pin ids). No prices are printed. Tier guides (under $25 / $50) were chosen from staging-time price snapshots and say so on the page.
+- **Boards**: `boards.json` holds keyword titles/intros for existing boards and the `new_boards` list (Gifts for Him, Gifts Under $25 / $50, Desk Setup & WFH Finds, Game Night & Hosting Gear, Valentine's & Date Night). A new board with fewer than `seed_until_native` pins also shows curated seeds from its guide(s). Board slugs drop apostrophes: `valentines-date-night`.
+- A pin's `board` text must match the board name exactly (apostrophe style is tolerated) and `board_url` must be the real Pinterest board URL.
+- **Related items** are picked by shared product keywords site-wide (same board as tiebreak), not just the first four on the board.
+- **Fonts** are self-hosted in `static/fonts` (copied to `docs/fonts`); no Google Fonts requests.
+- **Indexing**: `scripts/indexnow_ping.py` posts to api.indexnow.org, Bing, and Yandex. For Google Search Console set `google_site_verification` (meta tag content) or `google_verification_file` (e.g. `google1234abcd.html`) in `config.json`, rebuild, publish, then click Verify in Search Console.
+- Image re-encoding is skipped when the output is newer than the source, so a full build takes seconds.

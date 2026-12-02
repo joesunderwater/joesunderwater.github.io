@@ -1362,6 +1362,9 @@ def main() -> int:
         shutil.copy2(og_src, out_images / "og-default.jpg")
         write_og_crop(og_src, out_images / "og-default-wide.jpg")
     write_indexnow_key(cfg, out)
+    gv = (cfg.get("google_verification_file") or "").strip()
+    if re.fullmatch(r"google[a-f0-9]{8,}\.html", gv):
+        (out / gv).write_text(f"google-site-verification: {gv}\n", encoding="utf-8")
 
     pins = load_pins(pins_path)
     articles = load_articles(content_dir)

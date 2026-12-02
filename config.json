@@ -15,12 +15,13 @@
   "content_dir": "content",
   "og_image_fallback": "/images/og-default.jpg",
   "og_image_wide": "/images/og-default-wide.jpg",
-  "indexnow_key": "ddb04540272869563adb5c3283c2943f",
+  "indexnow_key": "dcc4d51a4ff26b3896a3645b71b419e9",
   "twitter_site": "@joehartmann_com",
   "socials": {
     "X": "https://x.com/joehartmann_com",
     "Instagram": "https://www.instagram.com/joehartmannfinds/",
     "TikTok": "https://www.tiktok.com/@joehartmann_com"
   },
-  "google_site_verification": ""
+  "google_site_verification": "",
+  "google_verification_file": ""
 }
