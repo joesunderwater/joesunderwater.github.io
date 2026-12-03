@@ -1364,7 +1364,7 @@ def main() -> int:
     write_indexnow_key(cfg, out)
     gv = (cfg.get("google_verification_file") or "").strip()
     if re.fullmatch(r"google[a-f0-9]{8,}\.html", gv):
-        (out / gv).write_text(f"google-site-verification: {gv}\n", encoding="utf-8")
+        (out / gv).write_text(f"google-site-verification: {gv}", encoding="utf-8")
 
     pins = load_pins(pins_path)
     articles = load_articles(content_dir)
