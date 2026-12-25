@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://joehartmann.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://joehartmann.com/about/</loc><changefreq>monthly</changefreq><priority>0.5</priority><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://joehartmann.com/disclosure/</loc><changefreq>monthly</changefreq><priority>0.4</priority><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://joehartmann.com/boards/gifts-for-him/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://joehartmann.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://joehartmann.com/about/</loc><changefreq>monthly</changefreq><priority>0.5</priority><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://joehartmann.com/disclosure/</loc><changefreq>monthly</changefreq><priority>0.4</priority><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://joehartmann.com/boards/gifts-under-25-50/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://joehartmann.com/articles/logitech-mk270-wireless-keyboard-mouse-combo-black/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://joehartmann.com/boards/gifts-for-him/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://joehartmann.com/articles/amazon-echo-spot-smart-alarm-clock-black/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://joehartmann.com/articles/amazon-fire-tv-stick-4k-plus-streaming-device/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://joehartmann.com/boards/gifts-under-25-50/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://joehartmann.com/articles/rak-magnetic-wristband-for-tools-black/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://joehartmann.com/articles/mixology-whiskey-stones-gift-set-for-men-twist/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://joehartmann.com/boards/game-night-hosting-gear/</loc><changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
@@ -592,13 +594,13 @@
   <url><loc>https://joehartmann.com/articles/dokotoo-cargo-pants/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://joehartmann.com/articles/telaleo-compression-tops/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://joehartmann.com/articles/g4free-wide-leg-pants/</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://joehartmann.com/guides/</loc><changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://joehartmann.com/guides/gifts-for-him/</loc><changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://joehartmann.com/guides/gifts-under-25/</loc><changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://joehartmann.com/guides/gifts-under-50/</loc><changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://joehartmann.com/guides/desk-setup-wfh/</loc><changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://joehartmann.com/guides/game-night-hosting/</loc><changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://joehartmann.com/guides/valentines-date-night/</loc><changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://joehartmann.com/guides/best-headphones-and-earbuds/</loc><changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://joehartmann.com/guides/sim-racing-starter-gear/</loc><changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://joehartmann.com/guides/</loc><changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://joehartmann.com/guides/gifts-for-him/</loc><changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://joehartmann.com/guides/gifts-under-25/</loc><changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://joehartmann.com/guides/gifts-under-50/</loc><changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://joehartmann.com/guides/desk-setup-wfh/</loc><changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://joehartmann.com/guides/game-night-hosting/</loc><changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://joehartmann.com/guides/valentines-date-night/</loc><changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://joehartmann.com/guides/best-headphones-and-earbuds/</loc><changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://joehartmann.com/guides/sim-racing-starter-gear/</loc><changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-25</lastmod></url>
 </urlset>
